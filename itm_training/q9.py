@@ -1,3 +1,4 @@
+#Sorting by Selection sort
 a = [3,5,6,7,2,11,8,9,10]
 
 for i in range(len(a)):

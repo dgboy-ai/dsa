@@ -1,4 +1,4 @@
-#Reverse number
+#Palindrome Check
 n = int(input("Enter a Number: "))
 c=n
 reverse=0

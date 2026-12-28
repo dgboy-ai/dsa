@@ -1,3 +1,4 @@
+#count lucky number
 x=int(input("Enter Number: "))
 count = 0
 if x>0:

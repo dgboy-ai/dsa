@@ -1,3 +1,4 @@
+#finding prime and composite numbers from a big number
 n = int(input("Enter a number: "))
 count_prime=0
 count_com=0

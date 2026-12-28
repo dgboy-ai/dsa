@@ -1,3 +1,4 @@
+#finding max and min in array
 a = [3,5,6,7,2,11,8,9,10]
 min = 9
 max = a[0]

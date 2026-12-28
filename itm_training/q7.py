@@ -1,3 +1,4 @@
+#largest digit in a number
 n = int(input("enter a Number: "))
 largest = 0
 while n>0:
