@@ -1,0 +1,256 @@
+================================================================================
+REVISION LOG - 01_ARRAYS_HASHING
+================================================================================
+
+
+--------------------------------------------------------------------------------
+Problem 1: Valid Anagram (p01_valid_anagram.py)
+--------------------------------------------------------------------------------
+
+1. Question:
+   Given two strings s and t, return True if t is an anagram of s (same characters
+   with the exact same frequencies, just rearranged), and False otherwise.
+
+2. My Approach:
+   - Built two frequency dictionaries (sen1 for s, sen2 for t) by looping through
+     each string and counting character occurrences.
+   - Checked if len(sen1) == len(sen2).
+   - Looped through each character key in sen1 and verified it exists in sen2
+     with the same count (sen1[i] == sen2[i]).
+
+3. Mistakes & Techniques Learned:
+   - Mistake 1: Used `for i in range(len(sen1)):` which loops over integer indices
+     (0, 1, 2...) instead of dictionary keys, causing KeyError.
+   - Mistake 2: Accidentally wrote `i = 1` inside the dictionary loop, overwriting
+     the character key.
+   - Mistake 3: Checked `sen1[i] == sen2[i]` before `i in sen2` (short-circuiting
+     matters: always check `key in dict` first to avoid KeyError).
+   - Mistake 4: Forgot to handle different lengths (`s = "a"`, `t = "ab"`), which
+     was fixed by checking `len(sen1) == len(sen2)` (or `len(s) == len(t)` upfront).
+   - Technique Learned: Frequency Map (Hashing) + iterating directly over dict keys.
+
+4. Time & Space Complexity:
+   - Time Complexity:  O(N) — single pass over s, single pass over t, single pass over keys.
+   - Space Complexity: O(N) (or O(1) if alphabet is fixed at 26 lowercase letters).
+
+5. Conclusion:
+   Whenever a problem asks to compare character/element frequencies or check
+   rearrangements/permutations, use a Frequency Map (Hash Map) for O(N) time instead
+   of sorting (O(N log N)). Always check lengths first and check `key in dict` before
+   accessing `dict[key]`.
+
+
+--------------------------------------------------------------------------------
+Lecture 1 Notes: Problem-Solving Patterns & Python Tricks (Cloud X Berry)
+--------------------------------------------------------------------------------
+
+1. Clue -> Pattern Mapping ("What is the problem hinting at?"):
+   - "sorted"             -> Two pointers, Binary search
+   - "in a row"           -> Sliding window
+   - "at most k"          -> Sliding window with a counter
+   - "one pass"           -> One loop, O(N)
+   - "don't use division" -> Prefix and suffix products
+
+2. Core Workflow:
+   - Do a tiny example by hand on paper first, then translate what your hand
+     did directly into code (e.g., checking "seen it!" -> `seen = set()`).
+
+3. Known Tricks (Learn once, recognize in interviews):
+   - Fast and slow pointers
+   - Kadane's best sum
+   - Boyer-Moore Majority vote
+
+4. Python Trick: `dict.get(key, default)`
+   - Replaces 4 lines of `if key in d: d[key] += 1 else: d[key] = 1` with 1 line:
+       d[key] = d.get(key, 0) + 1
+   - If `key` exists, returns its value + 1; if not, returns `0` (no KeyError) + 1.
+
+5. 4-Step Problem-Solving Workflow:
+   - 01: Make up one small example.
+   - 02: Solve it by hand on paper (no code yet).
+   - 03: Brute force, say the work ("about n x n checks").
+   - 04: 20 to 30 minutes to find a faster solution.
+
+6. Edge Cases & Retention:
+   - Always test edge cases yourself: empty input ([]), one item ([7]),
+     repeated values ([2, 2, 2]), and negative numbers ([-3, 5, -3]).
+   - Re-solve the problem on a blank page 3-4 days later without looking.
+
+7. Overall Plan:
+   - 17 patterns (one per module) + 6 steps for every problem + try it yourself
+     before watching.
+   - In an interview on an unseen problem: identify which of the 17 patterns
+     fits -> run through the 6 questions -> code & test edge cases.
+
+
+--------------------------------------------------------------------------------
+Lecture 2 Notes: Big O & Hidden Loops
+--------------------------------------------------------------------------------
+
+- Watch for hidden loops inside Python built-ins:
+  * `if x in my_list:` -> O(N)       (use a `set` for O(1) lookup)
+  * `max(nums)`         -> O(N)
+  * `my_list.sort()`    -> O(N log N)
+  * `my_list.append(x)` -> O(1)
+
+- Trap: Putting an O(N) hidden loop inside a `for` loop silently turns your
+  code into O(N^2) and causes TLE on hidden test cases.
+
+- Amortized O(1):
+  `list.append()` occasionally resizes, but averaged over many calls it is
+  O(1) per append.
+
+- List moves that catch people:
+  * `pop(0)` / `insert(i, x)` -> O(N) (shifts elements)
+  * `pop()`                   -> O(1) (removes from end)
+  * `nums[a:b]`               -> O(k) (copies a slice of size k)
+
+
+--------------------------------------------------------------------------------
+Module 1 Recap: The 6 Questions to Ask
+--------------------------------------------------------------------------------
+
+- Q1: Over and over  (what work is being repeated?)
+- Q2: Remember       (what do I need to store/remember?)
+- Q3: Hinting        (what pattern do the problem clues hint at?)
+- Q4: By hand        (can I solve a tiny example on paper first?)
+- Q5: Already know   (does a known trick/algorithm fit?)
+- Q6: Stay true      (what invariant/condition must stay true?)
+
+
+--------------------------------------------------------------------------------
+Module 2 Checklist: Arrays & Hashing (8 Problems)
+--------------------------------------------------------------------------------
+
+[ ] 1. Contains Duplicate
+[x] 2. Valid Anagram (p01_valid_anagram.py)
+[ ] 3. Two Sum
+[ ] 4. Group Anagrams
+[ ] 5. Top K Frequent Elements
+[ ] 6. Product of Array Except Self
+[ ] 7. Encode & Decode Strings
+[ ] 8. Longest Consecutive Sequence
+
+
+--------------------------------------------------------------------------------
+Module 2 Lecture Notes: Dictionaries (Hash Maps) & Sets
+--------------------------------------------------------------------------------
+
+- `dict` (Hash Map):
+  * Set / Update: `d[key] = value`
+  * Check key:    `key in d` (O(1))
+  * Safe lookup:  `d.get(key, default)` (returns default if missing, no KeyError)
+
+- `set` (Keys only, no values):
+  * Answers one question in O(1): "Is this here or not?"
+  * Syntax: `s = set()`, `s.add(x)`, `x in s`, `s.remove(x)`
+
+- How Hash Maps Work ("Same key, same box"):
+  * A hash function converts a key (e.g., `hash("Sam")`) into an array index
+    (box), so it opens 1 box directly instead of scanning all items.
+
+- O(1) on average (whether 10 keys or 1,000,000 keys, ~1 step):
+  * Add:    `contacts["Sam"] = val`   -> O(1) on average
+  * Find:   `contacts["Sam"]`         -> O(1) on average
+  * Remove: `del contacts["Sam"]`     -> O(1) on average
+
+- Why we say "O(1) on average" (Hash Collisions):
+  * Sometimes two different keys (e.g., "Ava" and "Priya") hash to the exact
+    same box. Python handles this, so it's O(1) *on average* (worst case O(N)
+    if everything collided, though rare).
+
+- Rule About Keys: "A key can't change" (Must be Immutable):
+  * Allowed keys: Numbers (`42`), Strings (`"Sam"`), Tuples (`(1, 2)`).
+  * Why a `list` CANNOT be a key:
+    - Lists are mutable (can change in-place). If `x = [1, 2]` is stored in box 5
+      and later mutated with `x.append(3)`, `hash([1, 2, 3])` points to box 1
+      (wrong box!), stranding the old entry.
+    - Note: `(1, 2)` and `(1, 2, 3)` are two different keys (different boxes is
+      expected). Tuples cannot be mutated in-place, so they are safe as keys.
+    - Example:
+        spots = {}
+        spots[(1, 2)] = "home"   # WORKS (tuple is immutable)
+        spots[[1, 2]] = "home"   # CRASHES -> TypeError: unhashable type: 'list'
+
+
+--------------------------------------------------------------------------------
+4 Ways to Use a Hash Map / Set in Problems
+--------------------------------------------------------------------------------
+
+1. "Have I seen this?" (Duplicate / Membership check)
+   - Syntax:
+       seen = set()
+       for x in items:
+           if x in seen:
+               return True
+           seen.add(x)
+   - Example: items = [4, 9, 7, 9] -> sees 9 again -> True.
+
+2. "How many times?" (Frequency Map)
+   - Syntax (Manual):
+       count = {}
+       for x in items:
+           count[x] = count.get(x, 0) + 1
+   - Syntax (Shortcut using `collections.Counter`):
+       from collections import Counter
+       count = Counter(items)
+   - Example: items = [4, 9, 7, 9] -> {4: 1, 9: 2, 7: 1}.
+   - Note: `collections` is part of Python's standard library — 100% allowed in
+     TCS iON, Infosys, HackerRank, and LeetCode. Just import it at the top.
+
+3. "Where did I see it?" (Store Index)
+   - Syntax:
+       where = {}
+       for i, x in enumerate(items):
+           where[x] = i
+   - Example: items = [5, 8, 2, 7, 8] -> {5: 0, 8: 4, 2: 2, 7: 3}
+     (stores the latest index of each element; used in Two Sum!).
+
+
+--------------------------------------------------------------------------------
+Python `collections` Module Breakdown (With Interview Question Examples)
+--------------------------------------------------------------------------------
+
+1. `Counter` (Frequency Counter)
+   - What it does: Counts occurrences of every element in a list/string in 1 line.
+   - Key methods:  `Counter(items)`, `c.most_common(k)` (top k frequent).
+   - Question Example: **Top K Frequent Elements / Valid Anagram**
+       from collections import Counter
+       c = Counter("anagram")          # {'a': 3, 'n': 1, 'g': 1, 'r': 1, 'm': 1}
+       top2 = c.most_common(2)         # [('a', 3), ('n', 1)]
+
+2. `defaultdict` (Auto-Initializing Dictionary)
+   - What it does: Automatically creates a default value (like `[]` or `0`) if a
+     key is missing, so you never get a KeyError.
+   - Question Example: **Group Anagrams** (group words with same sorted letters)
+       from collections import defaultdict
+       groups = defaultdict(list)
+       for word in ["eat", "tea", "tan"]:
+           key = "".join(sorted(word))
+           groups[key].append(word)    # no `if key not in groups:` needed!
+
+3. `deque` (Double-Ended Queue)
+   - What it does: O(1) append and pop from BOTH ends (`append`, `pop`,
+     `appendleft`, `popleft`). Unlike `list.pop(0)` which is O(N).
+   - Question Example: **BFS in Trees/Graphs / Sliding Window Maximum**
+       from collections import deque
+       q = deque([1, 2, 3])
+       q.append(4)                     # [1, 2, 3, 4]
+       first = q.popleft()             # 1 (in O(1) time!)
+
+4. `OrderedDict` (Dictionary Remembering Insertion Order + Move-to-End)
+   - What it does: Remembers insertion order and lets you move keys to either
+     end in O(1) using `move_to_end(key)` and `popitem(last=False)`.
+   - Question Example: **LRU Cache** (evict least recently used item in O(1))
+       from collections import OrderedDict
+       cache = OrderedDict()
+       cache["a"] = 1
+       cache["b"] = 2
+       cache.move_to_end("a")          # "a" is now most recently used
+       cache.popitem(last=False)       # removes "b" (oldest) in O(1)
+
+5. Time Complexities of `collections`:
+   - `Counter(items)`: O(N) (same as manual loop; `most_common(k)` is O(N log k))
+   - `defaultdict`:    O(1) on average per lookup/insert (same as `dict`)
+   - `deque`:          O(1) for `popleft()`/`appendleft()` (faster than `list.pop(0)` O(N))
+   - `OrderedDict`:    O(1) on average for `move_to_end()` and `popitem()`

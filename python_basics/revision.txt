@@ -1,0 +1,70 @@
+================================================================================
+REVISION LOG - PYTHON_BASICS
+================================================================================
+
+--------------------------------------------------------------------------------
+01_basics.py (4 Warm-up Functions)
+--------------------------------------------------------------------------------
+1. Questions:
+   - sum_even(nums): Return the sum of all even numbers in a list.
+   - find_max(nums): Return the largest number in a list without using max().
+   - char_count(s): Count how many times each character appears in a string.
+   - remove_duplicates(nums): Return a new list with duplicates removed (preserve order).
+
+2. My Approach:
+   - sum_even: Looped over nums, added even numbers (n % 2 == 0) to a running total.
+   - find_max: Initialized max_val and updated it whenever a larger element was found.
+   - char_count: Used a dictionary to count character frequencies in a single pass.
+   - remove_duplicates: Used a `seen` set to track already-visited numbers and
+     appended unseen numbers to `ans`.
+
+3. Mistakes & Techniques Learned:
+   - Mistake 1 (remove_duplicates): Initialized `seen = set(nums)` instead of
+     `seen = set()`, which made `i in seen` always True so nothing was appended.
+   - Mistake 2 (remove_duplicates): Forgot `seen.add(i)` inside the `else` block.
+   - Technique Learned: Using a `set()` for O(1) membership checks while preserving
+     order in a separate result list.
+
+4. Time & Space Complexity:
+   - Time Complexity: O(N) for all 4 functions.
+   - Space Complexity: O(1) for sum_even and find_max; O(N) for char_count and remove_duplicates.
+
+5. Conclusion:
+   Sets give O(1) lookup for tracking seen elements, but always start with an empty
+   set (`set()`) and add elements as you process them.
+
+--------------------------------------------------------------------------------
+02_lists_and_strings.py (4 Exercises)
+--------------------------------------------------------------------------------
+1. Questions:
+   - reverse_list(nums): Reverse a list in-place (no .reverse() or [::-1]).
+   - is_palindrome(s): Return True if a string is a palindrome (ignore case).
+   - second_largest(nums): Return the second largest distinct number in a list.
+   - word_lengths(sentence): Return a dict mapping each word to its length.
+
+2. My Approach:
+   - reverse_list: Swapped elements from both ends toward the middle up to len(nums)//2.
+   - is_palindrome: Converted string to lowercase (`s.lower()`) and compared
+     characters from both ends moving inward.
+   - second_largest: Tracked `large1` and `large2` in a single pass, updating both
+     when a new max is found, or updating `large2` when `large2 < num < large1`.
+   - word_lengths: Used `sentence.split()` to get words, then mapped each word to
+     `len(word)` in a dictionary.
+
+3. Mistakes & Techniques Learned:
+   - Mistake 1 (reverse_list): Used `==` (comparison) instead of `=` (assignment)
+     when swapping elements.
+   - Mistake 2 (second_largest): Initializing `large1 = nums[0], large2 = nums[1]`
+     can fail if the first two elements are equal (e.g. [5, 5, 2]). Using
+     `float('-inf')` for both avoids this edge case.
+   - Technique Learned: Two-pointer swapping from ends, `s.lower()` for
+     case-insensitive checks, and `sentence.split()` for word tokenization.
+
+4. Time & Space Complexity:
+   - Time Complexity: O(N) for all 4 functions.
+   - Space Complexity: O(1) for reverse_list and second_largest; O(N) for
+     is_palindrome (due to s.lower()) and word_lengths.
+
+5. Conclusion:
+   Always double-check `=` vs `==` in Python tuple swaps, and use `float('-inf')`
+   when tracking top-k maximums to handle duplicate starting values cleanly.
