@@ -90,11 +90,17 @@ def check(label: str, actual, expected) -> None:
 # Return a new list with duplicates removed while keeping the original order.
 # Example: [1, 2, 2, 3, 1, 4] -> [1, 2, 3, 4]
 # ------------------------------------------------------------------------------
-def remove_duplicates(nums: list[int]) -> list[int]:
-    
+# def remove_duplicates(nums: list[int]) -> list[int]:
+#     se = set()
+#     for i in nums:
+#       if i in se:
+#         pass
+#       else:
+#         se.add(i)
+#     return list(se)
 
-check("4a. remove_duplicates", remove_duplicates([1, 2, 2, 3, 1, 4]), [1, 2, 3, 4])
-check("4b. remove_duplicates", remove_duplicates([]), [])
+# check("4a. remove_duplicates", remove_duplicates([1, 2, 2, 3, 1, 4]), [1, 2, 3, 4])
+# check("4b. remove_duplicates", remove_duplicates([]), [])
 
 
 # ------------------------------------------------------------------------------
@@ -103,8 +109,13 @@ check("4b. remove_duplicates", remove_duplicates([]), [])
 # Example: "hi hello" -> {"hi": 2, "hello": 5}
 # ------------------------------------------------------------------------------
 # def word_lengths(sentence: str) -> dict[str, int]:
-#     pass
-#
+#     seen = {}
+#     le = sentence.split()
+#     for i in le:
+#       leni = len(i)
+#       seen[i]=leni
+#     return seen
+
 # check("5a. word_lengths", word_lengths("hi hello"), {"hi": 2, "hello": 5})
 # check("5b. word_lengths", word_lengths(""), {})
 
@@ -115,8 +126,12 @@ check("4b. remove_duplicates", remove_duplicates([]), [])
 # Example: 1234 -> 4321, 1200 -> 21
 # ------------------------------------------------------------------------------
 # def reverse_number(n: int) -> int:
-#     pass
-#
+#     num = 0
+#     while n>0:
+#       digit = n%10
+#       num=(num*10)+digit
+#       n//=10
+#     return num
 # check("6a. reverse_number", reverse_number(1234), 4321)
 # check("6b. reverse_number", reverse_number(1200), 21)
 
@@ -127,8 +142,13 @@ check("4b. remove_duplicates", remove_duplicates([]), [])
 # Example: 121 -> True, 123 -> False
 # ------------------------------------------------------------------------------
 # def is_palindrome_number(n: int) -> bool:
-#     pass
-#
+#     m = str(n)
+#     k = 1
+#     for i in range(len(m)//2):
+#       if m[i]!= m[len(m)-k]:
+#         return False
+#     return True
+
 # check("7a. is_palindrome_number", is_palindrome_number(121), True)
 # check("7b. is_palindrome_number", is_palindrome_number(123), False)
 
@@ -139,8 +159,14 @@ check("4b. remove_duplicates", remove_duplicates([]), [])
 # Example: 71727 -> 3
 # ------------------------------------------------------------------------------
 # def count_lucky_seven(n: int) -> int:
-#     pass
-#
+#     count=0
+#     while n>0:
+#       digit = n%10
+#       if digit==7:
+#         count+=1
+#       n//=10
+#     return count
+
 # check("8a. count_lucky_seven", count_lucky_seven(71727), 3)
 # check("8b. count_lucky_seven", count_lucky_seven(123), 0)
 
@@ -151,8 +177,18 @@ check("4b. remove_duplicates", remove_duplicates([]), [])
 # Example: 39482 -> 9
 # ------------------------------------------------------------------------------
 # def largest_digit(n: int) -> int:
-#     pass
-#
+#     large=float("-inf")
+#     while n>0:
+#       digit = n%10
+#       if digit>large:
+#         large=digit
+#       n//=10
+#     if large<0:
+#       return 0
+#     else:
+#       return large
+
+
 # check("9a. largest_digit", largest_digit(39482), 9)
 # check("9b. largest_digit", largest_digit(0), 0)
 
@@ -164,8 +200,28 @@ check("4b. remove_duplicates", remove_duplicates([]), [])
 # Example: 23456 -> prime: [2, 3, 5] (3), composite: [4, 6] (2) -> (3, 2)
 # ------------------------------------------------------------------------------
 # def count_prime_composite_digits(n: int) -> tuple[int, int]:
-#     pass
-#
+#     prime=0
+#     comp=0
+#     while n>0:
+#       digit = n%10
+#       if digit < 2:
+#         n//=10
+#         continue
+#       elif digit==2:
+#         prime+=1
+#       else:
+#         for i in range(2,digit):
+#           if digit%i==0:
+#             comp+=1
+#             break
+#         else:
+#           prime+=1
+#       n//=10
+#     l = []
+#     l.append(prime)
+#     l.append(comp)
+#     return tuple(l)
+          
 # check("10a. count_prime_composite_digits", count_prime_composite_digits(23456), (3, 2))
 # check("10b. count_prime_composite_digits", count_prime_composite_digits(101), (0, 0))
 
@@ -176,8 +232,14 @@ check("4b. remove_duplicates", remove_duplicates([]), [])
 # Example: x = 10 -> [4, 6, 8, 9, 10]
 # ------------------------------------------------------------------------------
 # def composite_numbers_up_to(x: int) -> list[int]:
-#     pass
-#
+#     ans = []
+#     for i in range(3,x+1):
+#       for j in range(2,int(i ** 0.5) + 1):
+#         if i%j==0:
+#           ans.append(i)
+#           break
+#     return ans
+
 # check("11a. composite_numbers_up_to", composite_numbers_up_to(10), [4, 6, 8, 9, 10])
 # check("11b. composite_numbers_up_to", composite_numbers_up_to(3), [])
 
@@ -191,8 +253,12 @@ check("4b. remove_duplicates", remove_duplicates([]), [])
 # Return a list of integers from 280 down to 250 inclusive.
 # ------------------------------------------------------------------------------
 # def countdown_280_to_250() -> list[int]:
-#     pass
-#
+#     ans=[]
+#     for i in range(280,249,-1):
+#       ans.append(i)
+    
+#     return ans
+
 # check("12. countdown_280_to_250", countdown_280_to_250(), list(range(280, 249, -1)))
 
 
@@ -201,8 +267,14 @@ check("4b. remove_duplicates", remove_duplicates([]), [])
 # Return a tuple of two lists: (['A', ..., 'Z'], ['Z', ..., 'A']).
 # ------------------------------------------------------------------------------
 # def alphabet_forward_and_reverse() -> tuple[list[str], list[str]]:
-#     pass
-#
+#     ans1=[]
+#     ans2=[]
+#     for i in range(ord('A'), ord('Z') + 1):
+#       ans1.append(chr(i))
+
+#     for i in range(ord('Z'), ord('A') - 1,-1):
+#       ans2.append(chr(i))
+#     return (ans1,ans2)
 # check(
 #     "13. alphabet_forward_and_reverse",
 #     alphabet_forward_and_reverse(),
@@ -215,8 +287,8 @@ check("4b. remove_duplicates", remove_duplicates([]), [])
 # Return all numbers from 220 up to 730 following AP with common diff 7.
 # ------------------------------------------------------------------------------
 # def ap_220_to_730() -> list[int]:
-#     pass
-#
+    
+
 # check("14. ap_220_to_730", ap_220_to_730(), list(range(220, 731, 7)))
 
 
@@ -326,8 +398,13 @@ check("4b. remove_duplicates", remove_duplicates([]), [])
 # Example: [1, 2, 3, 4] -> [4, 3, 2, 1]
 # ------------------------------------------------------------------------------
 # def reverse_list(nums: list[int]) -> list[int]:
-#     pass
-#
+#     k = 1
+#     for i in range(len(nums)//2):
+#       nums[i],nums[len(nums)-k] = nums[len(nums)-k],nums[i]
+#       k+=1
+#     return nums
+
+
 # check("20a. reverse_list", reverse_list([1, 2, 3, 4]), [4, 3, 2, 1])
 # check("20b. reverse_list", reverse_list([10, 2, 4, 5, 2, 6, 9]), [9, 6, 2, 5, 4, 2, 10])
 
@@ -338,8 +415,14 @@ check("4b. remove_duplicates", remove_duplicates([]), [])
 # Example: "Madam" -> True, "madamm" -> False
 # ------------------------------------------------------------------------------
 # def is_palindrome_string(s: str) -> bool:
-#     pass
-#
+#     k=1
+#     s=s.lower()
+#     for i in range(len(s)//2):
+#       if s[i]!=s[len(s)-k]:
+#         return False
+#       k+=1
+#     return True
+
 # check("21a. is_palindrome_string", is_palindrome_string("Madam"), True)
 # check("21b. is_palindrome_string", is_palindrome_string("madamm"), False)
 
@@ -350,8 +433,19 @@ check("4b. remove_duplicates", remove_duplicates([]), [])
 # Example: [4, 5, 5, 2] -> 4, [5, 5, 2] -> 2, [4] -> -1
 # ------------------------------------------------------------------------------
 # def second_largest_distinct(nums: list[int]) -> int:
-#     pass
-#
+#     large1=float('-inf')
+#     large2=float('-inf')
+#     for i in nums:
+#       if i>large1:
+#         large2=large1
+#         large1=i
+#       elif i>large2 and i<large1:
+#         large2=i
+#     if large2==float('-inf'):
+#       return -1
+#     else:
+#       return int(large2)
+
 # check("22a. second_largest_distinct", second_largest_distinct([4, 5, 5, 2]), 4)
 # check("22b. second_largest_distinct", second_largest_distinct([5, 5, 2]), 2)
 # check("22c. second_largest_distinct", second_largest_distinct([5, 5]), -1)
@@ -362,11 +456,18 @@ check("4b. remove_duplicates", remove_duplicates([]), [])
 # Move all 0s to the end in-place while keeping relative order of non-zeros.
 # Example: [0, 1, 0, 3, 12] -> [1, 3, 12, 0, 0]
 # ------------------------------------------------------------------------------
-# def move_zeroes_to_end(nums: list[int]) -> list[int]:
-#     pass
-#
-# check("23a. move_zeroes_to_end", move_zeroes_to_end([0, 1, 0, 3, 12]), [1, 3, 12, 0, 0])
-# check("23b. move_zeroes_to_end", move_zeroes_to_end([0]), [0])
+def move_zeroes_to_end(nums: list[int]) -> list[int]:
+    start = 0
+    for i in range(len(nums)):
+      if nums[i]!=0:
+        nums[start],nums[i]=nums[i],nums[start]
+        start+=1
+      else:
+        i+=1
+    return nums
+
+check("23a. move_zeroes_to_end", move_zeroes_to_end([0, 1, 0, 3, 12]), [1, 3, 12, 0, 0])
+check("23b. move_zeroes_to_end", move_zeroes_to_end([0]), [0])
 
 
 # ------------------------------------------------------------------------------
@@ -762,3 +863,4 @@ check("4b. remove_duplicates", remove_duplicates([]), [])
 
 if __name__ == "__main__":
     # print("Blueprint ready! Uncomment any problem block (Ctrl + /) and press Run.")
+    pass

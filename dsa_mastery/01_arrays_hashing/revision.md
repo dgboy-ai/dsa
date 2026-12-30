@@ -461,3 +461,75 @@ Given an array of strings `strs`, group the anagrams together (e.g., `["eat", "t
   - **Space:** $O(N \cdot K)$ to store all words in `seen`.
 
 - **Real-World Connection (Duplicate Photos):** Phone photo apps compute a **fingerprint (hash)** for each image (e.g., `a3f9 1c07`) and group identical photos under `groups[fingerprint]` — the exact same **Group it** pattern as `groups["opst"] -> ["stop", "pots", "tops"]`.
+
+---
+
+## Python Traps & Number Theory Notes (From Blueprint Practice)
+
+### 1. Trap: `|` vs `or` (Operator Precedence)
+- **`|` is Bitwise OR**, NOT logical `or`.
+- `|` has **higher precedence** than `<` and `==`, so `digit < 0 | digit == 0` is parsed as `digit < (0 | digit) == 0` (which breaks!).
+- **Rule:** Always use `or` / `and` for conditions (e.g., `if digit < 2:`).
+
+### 2. Prime / Composite Optimization (Important for TCS Digital & Infosys)
+- **Brute Force ($O(x^2)$):** Checking `for j in range(2, i):` tests all numbers up to `i` (slow — TLE when $x = 10^5$).
+- **$\sqrt{i}$ Trick ($O(x\sqrt{x})$):** Factors always come in pairs ($a \times b = i$), so at least one factor **must** be $\le \sqrt{i}$.
+  ```python
+  for j in range(2, int(i ** 0.5) + 1):
+      if i % j == 0:
+          ...
+  ```
+- **Sieve of Eratosthenes ($O(x \log \log x)$ — Fastest for ranges):**
+  Instead of checking each number one by one, make a `True` array from `0` to `x` and cross out multiples of every prime (`2, 3, 5...`) starting from `i * i`. Whatever stays `True` is prime; whatever gets marked `False` ($\ge 4$) is composite!
+  ```python
+  is_prime = [True] * (x + 1)
+  for i in range(2, int(x ** 0.5) + 1):
+      if is_prime[i]:
+          for multiple in range(i * i, x + 1, i):
+              is_prime[multiple] = False
+  ```
+
+### 3. Character Math & `range()` Tricks (`ord`, `chr`, `string`, Slicing)
+- **`range()` only takes integers (`int`)**, never strings like `range("A", "Z")`.
+- **`ord(ch)` & `chr(code)`:**
+  - `ord('A')` = `65`, `ord('Z')` = `90`; `ord('a')` = `97`, `ord('z')` = `122`.
+  - `chr(65)` = `'A'` (don't forget `chr(i)` when appending, or you'll get numbers `65..90`!).
+  - **DSA Use:** `ord(ch) - ord('a')` maps `'a'..'z'` to array indices `0..25` (used in frequency arrays & Group Anagrams).
+- **`import string`:**
+  - `string.ascii_uppercase` (`"A...Z"`) and `string.ascii_lowercase` (`"a...z"`) save typing and prevent typos.
+- **`range(start, stop, step)` stops BEFORE `stop`:**
+  - Inclusive forward: `range(start, end + 1)`
+  - Inclusive reverse: `range(end, start - 1, -1)`
+- **Slicing & Direct Tuple Return:**
+  - `ans[::-1]` creates a reversed copy in $O(N)$ without mutating the original list/string.
+  - Return tuples directly: `return (ans1, ans2)` instead of building a list and calling `tuple(...)`.
+
+### 4. Second Largest Distinct Element (`all_repo_blueprint.py` #22) & 3 Defensive Rules
+
+- **Question:** Return the second largest distinct element in `nums`, or `-1` if it doesn't exist (e.g., `[5, 5, 2] -> 2`, `[5, 5] -> -1`).
+- **My Mistakes:**
+  1. Initialized `large1 = nums[0]` and `large2 = nums[1]`, which fails on duplicates at the start (`[5, 5, 2]`) and crashes on 1-element arrays (`[5]`).
+  2. Tried to patch `large1 == large2` before the loop using `if nums[i]:`, which caused two bugs:
+     - `IndexError` on 2-element arrays like `[5, 5]` (index `2` out of bounds).
+     - `if nums[i]:` checks truthiness of the *value* (`0` becomes `False`!), NOT whether index `i` exists.
+     - Only skips 1 duplicate (breaks on `[5, 5, 5, 2]`).
+- **Optimal Solution (Sentinel Pattern):**
+  ```python
+  def second_largest_distinct(nums: list[int]) -> int:
+      large1 = float('-inf')
+      large2 = float('-inf')
+
+      for x in nums:
+          if x > large1:
+              large2 = large1
+              large1 = x
+          elif x > large2 and x < large1:
+              large2 = x
+
+      return -1 if large2 == float('-inf') else int(large2)
+  ```
+- **Time & Space Complexity:** $O(N)$ time, $O(1)$ space.
+- **3 Defensive Rules to Protect Myself Next Time:**
+  1. **Use Sentinels:** Never initialize max/min with `0` or `nums[0], nums[1]`. Use `float('-inf')` for max and `float('inf')` for min.
+  2. **Patch Smell:** If you're writing `if/else` patches *before* a loop to fix edge cases, stop—fix your starting state so the main loop handles it naturally.
+  3. **Explicit Bounds Check:** Never write `if nums[i]:` to check existence; always write `if i < len(nums):`.
