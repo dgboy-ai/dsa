@@ -35,7 +35,7 @@ def check(label: str, actual, expected) -> None:
 # ==============================================================================
 
 # ------------------------------------------------------------------------------
-# 1. Sum of Even Numbers (python_basics/01_basics.py)
+# 1. [DONE] Sum of Even Numbers (python_basics/01_basics.py)
 # Return the sum of all even numbers in a list.
 # Example: [1, 2, 3, 4, 5, 6] -> 12
 # ------------------------------------------------------------------------------
@@ -51,7 +51,7 @@ def check(label: str, actual, expected) -> None:
 
 
 # ------------------------------------------------------------------------------
-# 2. Find Maximum Without max() (python_basics/01_basics.py)
+# 2. [DONE] Find Maximum Without max() (python_basics/01_basics.py)
 # Return the largest number in a non-empty list without using built-in max().
 # Tip: Handle negative numbers too (initialize with nums[0], not 0!).
 # Example: [3, 9, 2, 15, 6] -> 15
@@ -68,7 +68,7 @@ def check(label: str, actual, expected) -> None:
 
 
 # ------------------------------------------------------------------------------
-# 3. Character Count (python_basics/01_basics.py)
+# 3. [DONE] Character Count (python_basics/01_basics.py)
 # Count how many times each character appears in a string and return a dict.
 # Example: "aabbc" -> {"a": 2, "b": 2, "c": 1}
 # ------------------------------------------------------------------------------
@@ -86,7 +86,7 @@ def check(label: str, actual, expected) -> None:
 
 
 # ------------------------------------------------------------------------------
-# 4. Remove Duplicates Preserving Order (python_basics/01_basics.py)
+# 4. [DONE] Remove Duplicates Preserving Order (python_basics/01_basics.py)
 # Return a new list with duplicates removed while keeping the original order.
 # Example: [1, 2, 2, 3, 1, 4] -> [1, 2, 3, 4]
 # ------------------------------------------------------------------------------
@@ -104,7 +104,7 @@ def check(label: str, actual, expected) -> None:
 
 
 # ------------------------------------------------------------------------------
-# 5. Word Lengths (python_basics/02_lists_and_strings.py)
+# 5. [DONE] Word Lengths (python_basics/02_lists_and_strings.py)
 # Given a sentence, return a dict mapping each word to its length.
 # Example: "hi hello" -> {"hi": 2, "hello": 5}
 # ------------------------------------------------------------------------------
@@ -121,7 +121,7 @@ def check(label: str, actual, expected) -> None:
 
 
 # ------------------------------------------------------------------------------
-# 6. Reverse a Number (itm_training/q4.py)
+# 6. [DONE] Reverse a Number (itm_training/q4.py)
 # Reverse the digits of a non-negative integer.
 # Example: 1234 -> 4321, 1200 -> 21
 # ------------------------------------------------------------------------------
@@ -137,7 +137,7 @@ def check(label: str, actual, expected) -> None:
 
 
 # ------------------------------------------------------------------------------
-# 7. Palindrome Number (itm_training/q5.py)
+# 7. [DONE] Palindrome Number (itm_training/q5.py)
 # Return True if integer n reads the same forward and backward, else False.
 # Example: 121 -> True, 123 -> False
 # ------------------------------------------------------------------------------
@@ -154,7 +154,7 @@ def check(label: str, actual, expected) -> None:
 
 
 # ------------------------------------------------------------------------------
-# 8. Count Lucky Digit 7 (itm_training/q6.py)
+# 8. [DONE] Count Lucky Digit 7 (itm_training/q6.py)
 # Count how many times the digit 7 appears in a positive integer n.
 # Example: 71727 -> 3
 # ------------------------------------------------------------------------------
@@ -172,7 +172,7 @@ def check(label: str, actual, expected) -> None:
 
 
 # ------------------------------------------------------------------------------
-# 9. Largest Digit in a Number (itm_training/q7.py)
+# 9. [DONE] Largest Digit in a Number (itm_training/q7.py)
 # Return the largest single digit in integer n.
 # Example: 39482 -> 9
 # ------------------------------------------------------------------------------
@@ -194,7 +194,7 @@ def check(label: str, actual, expected) -> None:
 
 
 # ------------------------------------------------------------------------------
-# 10. Count Prime and Composite Digits (itm_training/q2.py)
+# 10. [DONE] Count Prime and Composite Digits (itm_training/q2.py)
 # Given an integer n, return (prime_digit_count, composite_digit_count).
 # Note: 0 and 1 are neither prime nor composite.
 # Example: 23456 -> prime: [2, 3, 5] (3), composite: [4, 6] (2) -> (3, 2)
@@ -227,7 +227,7 @@ def check(label: str, actual, expected) -> None:
 
 
 # ------------------------------------------------------------------------------
-# 11. Composite Numbers in Range (itm_training/q.py)
+# 11. [DONE] Composite Numbers in Range (itm_training/q.py)
 # Return a list of all composite (non-prime, > 1) numbers from 1 to x inclusive.
 # Example: x = 10 -> [4, 6, 8, 9, 10]
 # ------------------------------------------------------------------------------
@@ -249,7 +249,7 @@ def check(label: str, actual, expected) -> None:
 # ==============================================================================
 
 # ------------------------------------------------------------------------------
-# 12. Countdown 280 to 250 (day 5/p5_01.py)
+# 12. [DONE] Countdown 280 to 250 (day 5/p5_01.py)
 # Return a list of integers from 280 down to 250 inclusive.
 # ------------------------------------------------------------------------------
 # def countdown_280_to_250() -> list[int]:
@@ -263,7 +263,7 @@ def check(label: str, actual, expected) -> None:
 
 
 # ------------------------------------------------------------------------------
-# 13. Alphabet Forward & Reverse (day 5/p5_02.py, p5_03.py)
+# 13. [DONE] Alphabet Forward & Reverse (day 5/p5_02.py, p5_03.py)
 # Return a tuple of two lists: (['A', ..., 'Z'], ['Z', ..., 'A']).
 # ------------------------------------------------------------------------------
 # def alphabet_forward_and_reverse() -> tuple[list[str], list[str]]:
@@ -393,7 +393,7 @@ def check(label: str, actual, expected) -> None:
 # ==============================================================================
 
 # ------------------------------------------------------------------------------
-# 20. Reverse List In-Place (itm_training/p02.py, python_basics/02)
+# 20. [DONE] Reverse List In-Place (itm_training/p02.py, python_basics/02)
 # Reverse nums in-place (without .reverse() or slicing [::-1]).
 # Example: [1, 2, 3, 4] -> [4, 3, 2, 1]
 # ------------------------------------------------------------------------------
@@ -410,7 +410,7 @@ def check(label: str, actual, expected) -> None:
 
 
 # ------------------------------------------------------------------------------
-# 21. Palindrome String (itm_training/p03.py, python_basics/02)
+# 21. [DONE] Palindrome String (itm_training/p03.py, python_basics/02)
 # Return True if string s is a palindrome (case-insensitive), else False.
 # Example: "Madam" -> True, "madamm" -> False
 # ------------------------------------------------------------------------------
@@ -428,7 +428,7 @@ def check(label: str, actual, expected) -> None:
 
 
 # ------------------------------------------------------------------------------
-# 22. Second Largest Distinct Element (itm_training/p07.py, q8.py, python_basics/02)
+# 22. [DONE] Second Largest Distinct Element (itm_training/p07.py, q8.py, python_basics/02)
 # Return the second largest distinct element, or -1 if it doesn't exist.
 # Example: [4, 5, 5, 2] -> 4, [5, 5, 2] -> 2, [4] -> -1
 # ------------------------------------------------------------------------------
@@ -452,22 +452,22 @@ def check(label: str, actual, expected) -> None:
 
 
 # ------------------------------------------------------------------------------
-# 23. Move Zeroes to End (itm_training/p08.py, q12.py)
+# 23. [DONE] Move Zeroes to End (itm_training/p08.py, q12.py)
 # Move all 0s to the end in-place while keeping relative order of non-zeros.
 # Example: [0, 1, 0, 3, 12] -> [1, 3, 12, 0, 0]
 # ------------------------------------------------------------------------------
-def move_zeroes_to_end(nums: list[int]) -> list[int]:
-    start = 0
-    for i in range(len(nums)):
-      if nums[i]!=0:
-        nums[start],nums[i]=nums[i],nums[start]
-        start+=1
-      else:
-        i+=1
-    return nums
+# def move_zeroes_to_end(nums: list[int]) -> list[int]:
+#     start = 0
+#     for i in range(len(nums)):
+#       if nums[i]!=0:
+#         nums[start],nums[i]=nums[i],nums[start]
+#         start+=1
+#       else:
+#         i+=1
+#     return nums
 
-check("23a. move_zeroes_to_end", move_zeroes_to_end([0, 1, 0, 3, 12]), [1, 3, 12, 0, 0])
-check("23b. move_zeroes_to_end", move_zeroes_to_end([0]), [0])
+# check("23a. move_zeroes_to_end", move_zeroes_to_end([0, 1, 0, 3, 12]), [1, 3, 12, 0, 0])
+# check("23b. move_zeroes_to_end", move_zeroes_to_end([0]), [0])
 
 
 # ------------------------------------------------------------------------------
@@ -476,32 +476,51 @@ check("23b. move_zeroes_to_end", move_zeroes_to_end([0]), [0])
 # Example: [1, 4, 2, 0, 5, 0] -> [0, 0, 1, 4, 2, 5]
 # ------------------------------------------------------------------------------
 # def move_zeroes_to_front(nums: list[int]) -> list[int]:
-#     pass
-#
+    
+
 # check("24. move_zeroes_to_front", move_zeroes_to_front([1, 4, 2, 0, 5, 0]), [0, 0, 1, 4, 2, 5])
 
 
 # ------------------------------------------------------------------------------
-# 25. Segregate 0s and 1s (My Programs/two/t01.py)
+# 25. [DONE] Segregate 0s and 1s (My Programs/two/t01.py)
 # Given a binary array of 0s and 1s, place all 0s before all 1s in-place (O(N)).
 # Example: [1, 0, 1, 0, 1, 0] -> [0, 0, 0, 1, 1, 1]
 # ------------------------------------------------------------------------------
 # def segregate_zeros_and_ones(nums: list[int]) -> list[int]:
-#     pass
-#
+#     coun0=0
+#     coun1=0
+#     for i in nums:
+#       if i == 0:
+#         coun0+=1
+#       else:
+#         coun1+=1
+#     k=1
+#     for i in range(coun0):
+#       if nums[i]==1:
+#         nums[i],nums[len(nums)-k]=nums[len(nums)-k],nums[i]
+#       k+=1
+#     return nums
+# #
 # check("25a. segregate_zeros_and_ones", segregate_zeros_and_ones([1, 0, 1, 0, 1, 0]), [0, 0, 0, 1, 1, 1])
 # check("25b. segregate_zeros_and_ones", segregate_zeros_and_ones([0, 0, 1]), [0, 0, 1])
 
 
 # ------------------------------------------------------------------------------
-# 26. Two Sum in Sorted Array - Two Pointers (My Programs/two/t02.py)
+# 26. [DONE] Two Sum in Sorted Array - Two Pointers (My Programs/two/t02.py)
 # Given a sorted array and a target, return 0-based indices [i, j] of two
 # elements that add up to target using O(1) extra space.
 # Example: [2, 7, 11, 15, 27], target = 18 -> [1, 2]
 # ------------------------------------------------------------------------------
 # def two_sum_sorted(nums: list[int], target: int) -> list[int]:
-#     pass
-#
+#     seen = {}
+#     for i in range(len(nums)):
+#       partner = target - nums[i]
+#       if partner in seen:
+#         return [seen[partner],i]
+#       else:
+#         seen[nums[i]]=i
+#     return -1
+
 # check("26a. two_sum_sorted", two_sum_sorted([2, 7, 11, 15, 27], 18), [1, 2])
 # check("26b. two_sum_sorted", two_sum_sorted([2, 7, 11, 15], 9), [0, 1])
 
