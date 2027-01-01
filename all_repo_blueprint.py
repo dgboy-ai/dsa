@@ -482,8 +482,12 @@ def check(label: str, actual, expected) -> None:
 # Example: [1, 4, 2, 0, 5, 0] -> [0, 0, 1, 4, 2, 5]
 # ------------------------------------------------------------------------------
 # def move_zeroes_to_front(nums: list[int]) -> list[int]:
-    
-
+#     start = len(nums)-1
+#     for i in range(len(nums)-1,-1,-1):
+#         if nums[i]!=0:
+#             nums[start],nums[i]=nums[i],nums[start]
+#             start=start-1
+#     return nums
 # check("24. move_zeroes_to_front", move_zeroes_to_front([1, 4, 2, 0, 5, 0]), [0, 0, 1, 4, 2, 5])
 
 
