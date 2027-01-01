@@ -614,13 +614,13 @@ def check(label: str, actual, expected) -> None:
 # Return a dict of {element: count} for all elements in nums.
 # Example: [1, 2, 1, 3, 2, 1] -> {1: 3, 2: 2, 3: 1}
 # ------------------------------------------------------------------------------
-def frequency_map(nums: list[int]) -> dict[int, int]:
-    seen = {}
-    for i in nums:
-        seen[i]=seen.get(i,0)+1
-    return seen
+# def frequency_map(nums: list[int]) -> dict[int, int]:
+#     seen = {}
+#     for i in nums:
+#         seen[i]=seen.get(i,0)+1
+#     return seen
         
-check("30. frequency_map", frequency_map([1, 2, 1, 3, 2, 1]), {1: 3, 2: 2, 3: 1})
+# check("30. frequency_map", frequency_map([1, 2, 1, 3, 2, 1]), {1: 3, 2: 2, 3: 1})
 
 
 # ------------------------------------------------------------------------------
