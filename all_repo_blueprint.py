@@ -628,11 +628,17 @@ def check(label: str, actual, expected) -> None:
 # Return the first element with frequency 1, or -1 if none exists.
 # Example: [4, 5, 1, 2, 0, 4] -> 5
 # ------------------------------------------------------------------------------
-# def first_non_repeating_num(nums: list[int]) -> int:
-#     pass
-#
-# check("31a. first_non_repeating_num", first_non_repeating_num([4, 5, 1, 2, 0, 4]), 5)
-# check("31b. first_non_repeating_num", first_non_repeating_num([1, 1, 2, 2]), -1)
+def first_non_repeating_num(nums: list[int]) -> int:
+    seen={}
+    for i in nums:
+        seen[i]=seen.get(i,0)+1
+    for j in seen:
+        if seen[j]==1:
+            return j
+    return -1
+
+check("31a. first_non_repeating_num", first_non_repeating_num([4, 5, 1, 2, 0, 4]), 5)
+check("31b. first_non_repeating_num", first_non_repeating_num([1, 1, 2, 2]), -1)
 
 
 # ------------------------------------------------------------------------------
