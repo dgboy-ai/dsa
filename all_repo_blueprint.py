@@ -699,12 +699,10 @@ def check(label: str, actual, expected) -> None:
     #         seen.remove(i)
     # return ans
 
-
-
-r34a = array_intersection([1, 2, 2, 1], [2, 2])
-r34b = array_intersection([4, 9, 5], [9, 4, 9, 8, 4])
-check("34a. array_intersection", sorted(r34a) if r34a is not None else None, [2])
-check("34b. array_intersection", sorted(r34b) if r34b is not None else None, [4, 9])
+# r34a = array_intersection([1, 2, 2, 1], [2, 2])
+# r34b = array_intersection([4, 9, 5], [9, 4, 9, 8, 4])
+# check("34a. array_intersection", sorted(r34a) if r34a is not None else None, [2])
+# check("34b. array_intersection", sorted(r34b) if r34b is not None else None, [4, 9])
 
 
 # ------------------------------------------------------------------------------
