@@ -711,8 +711,18 @@ def check(label: str, actual, expected) -> None:
 # Example: [5, 2, 8, 3], target = 11 -> [2, 3]
 # ------------------------------------------------------------------------------
 # def two_sum(nums: list[int], target: int) -> list[int]:
-#     pass
-#
+#     seen = {}
+#     l=[]
+#     for i in range(len(nums)):
+#         partner = target - nums[i]
+#         if partner in seen:
+#             l.append(seen[partner])
+#             l.append(i)
+#             return l
+#         else:
+#             seen[nums[i]]=i
+#     return -1
+
 # check("35a. two_sum", two_sum([5, 2, 8, 3], 11), [2, 3])
 # check("35b. two_sum", two_sum([10, 3, 5, 9, 2], 8), [1, 2])
 
