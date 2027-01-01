@@ -798,8 +798,18 @@ def check(label: str, actual, expected) -> None:
 # Example: ["eat", "tea", "tan", "ate", "nat", "bat"]
 # ------------------------------------------------------------------------------
 # def group_anagrams(strs: list[str]) -> list[list[str]]:
-#     pass
-#
+#     seen = {}
+#     ans=[]
+#     for i in strs:
+#         sorts = "".join(sorted(i))
+#         if sorts not in seen:
+#             seen[sorts]=[i]
+#         else:
+#             seen[sorts].append(i)
+#     for j in seen:
+#         ans.append(seen[j])
+#     return ans
+
 # res_ga = group_anagrams(["eat", "tea", "tan", "ate", "nat", "bat"])
 # check(
 #     "39. group_anagrams",
