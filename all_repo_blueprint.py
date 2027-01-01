@@ -773,8 +773,20 @@ def check(label: str, actual, expected) -> None:
 # Example: "anagram", "nagaram" -> True
 # ------------------------------------------------------------------------------
 # def is_anagram(s: str, t: str) -> bool:
-#     pass
-#
+#     seen = {}
+#     if len(s)!=len(t):
+#         return False
+#     else:
+#         for i in range(len(s)):
+#             seen[s[i]]=seen.get(s[i],0)+1
+#         for j in range(len(t)):
+#             if t[j] in seen:
+#                 seen[t[j]] = seen.get(t[j])-1
+#         for k in seen:
+#             if seen[k]!=0:
+#                 return False
+#         return True
+
 # check("38a. is_anagram", is_anagram("anagram", "nagaram"), True)
 # check("38b. is_anagram", is_anagram("rat", "car"), False)
 # check("38c. is_anagram", is_anagram("a", "ab"), False)
