@@ -752,8 +752,17 @@ def check(label: str, actual, expected) -> None:
 # Example: [11, 13, 11, 11] -> 2
 # ------------------------------------------------------------------------------
 # def spy_detected(a: list[int]) -> int:
-#     pass
-#
+#     seen={}
+#     for i in a:
+#         seen[i]=seen.get(i,0)+1
+#     for j in seen:
+#         if seen[j]==1:
+#             k=j
+#             break
+#     for l in range(len(a)):
+#         if a[l]==k:
+#             return l+1
+
 # check("37a. spy_detected", spy_detected([11, 13, 11, 11]), 2)
 # check("37b. spy_detected", spy_detected([2, 2, 2, 9]), 4)
 
