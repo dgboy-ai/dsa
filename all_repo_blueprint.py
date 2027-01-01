@@ -510,7 +510,7 @@ def check(label: str, actual, expected) -> None:
     #     nums[i],nums[len(nums)-k]=nums[len(nums)-k],nums[i]
     #   k+=1
     # return nums
-
+#------------------------------------------------------------------------
 #     j = len(nums)-1
 #     for i in range((len(nums)//2)):
 #         if nums[i]== 1 and nums[j]==0:
@@ -535,7 +535,7 @@ def check(label: str, actual, expected) -> None:
 # elements that add up to target using O(1) extra space.
 # Example: [2, 7, 11, 15, 27], target = 18 -> [1, 2]
 # ------------------------------------------------------------------------------
-# def two_sum_sorted(nums: list[int], target: int) -> list[int]:
+def two_sum_sorted(nums: list[int], target: int) -> list[int]:
 #     seen = {}
 #     for i in range(len(nums)):
 #       partner = target - nums[i]
@@ -543,7 +543,20 @@ def check(label: str, actual, expected) -> None:
 #         return [seen[partner],i]
 #       else:
 #         seen[nums[i]]=i
-#     return -1
+    # return -1
+#------------------------------------------------------------------
+#     j = len(nums)-1
+#     i=0
+#     l=[]
+#     while i<=j:
+#         if nums[i]+nums[j]>target:
+#             j-=1
+#         elif nums[i]+nums[j]<target:
+#             i+=1
+#         elif nums[i]+nums[j]==target:
+#             l.append(i)
+#             l.append(j)
+#             return l
 
 # check("26a. two_sum_sorted", two_sum_sorted([2, 7, 11, 15, 27], 18), [1, 2])
 # check("26b. two_sum_sorted", two_sum_sorted([2, 7, 11, 15], 9), [0, 1])
