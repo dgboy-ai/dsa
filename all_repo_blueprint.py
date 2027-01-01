@@ -535,7 +535,7 @@ def check(label: str, actual, expected) -> None:
 # elements that add up to target using O(1) extra space.
 # Example: [2, 7, 11, 15, 27], target = 18 -> [1, 2]
 # ------------------------------------------------------------------------------
-def two_sum_sorted(nums: list[int], target: int) -> list[int]:
+# def two_sum_sorted(nums: list[int], target: int) -> list[int]:
 #     seen = {}
 #     for i in range(len(nums)):
 #       partner = target - nums[i]
@@ -569,8 +569,13 @@ def two_sum_sorted(nums: list[int], target: int) -> list[int]:
 # Example: [2, 3, 4, 7, 11], k = 5 -> 9 (missing: 1, 5, 6, 8, 9...)
 # ------------------------------------------------------------------------------
 # def kth_missing_positive(arr: list[int], k: int) -> int:
-#     pass
-#
+#     nums = set(arr)
+#     target = 1
+#     for i in range(1,10):
+#         if i not in nums:
+#             if target==k:
+#                 return i
+#             target+=1
 # check("27a. kth_missing_positive", kth_missing_positive([2, 3, 4, 7, 11], 5), 9)
 # check("27b. kth_missing_positive", kth_missing_positive([1, 2, 3, 4], 2), 6)
 
