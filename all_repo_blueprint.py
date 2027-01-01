@@ -496,21 +496,35 @@ def check(label: str, actual, expected) -> None:
 # Given a binary array of 0s and 1s, place all 0s before all 1s in-place (O(N)).
 # Example: [1, 0, 1, 0, 1, 0] -> [0, 0, 0, 1, 1, 1]
 # ------------------------------------------------------------------------------
-# def segregate_zeros_and_ones(nums: list[int]) -> list[int]:
-#     coun0=0
-#     coun1=0
-#     for i in nums:
-#       if i == 0:
-#         coun0+=1
-#       else:
-#         coun1+=1
-#     k=1
-#     for i in range(coun0):
-#       if nums[i]==1:
-#         nums[i],nums[len(nums)-k]=nums[len(nums)-k],nums[i]
-#       k+=1
+def segregate_zeros_and_ones(nums: list[int]) -> list[int]:
+    # coun0=0
+    # coun1=0
+    # for i in nums:
+    #   if i == 0:
+    #     coun0+=1
+    #   else:
+    #     coun1+=1
+    # k=1
+    # for i in range(coun0):
+    #   if nums[i]==1:
+    #     nums[i],nums[len(nums)-k]=nums[len(nums)-k],nums[i]
+    #   k+=1
+    # return nums
+
+#     j = len(nums)-1
+#     for i in range((len(nums)//2)):
+#         if nums[i]== 1 and nums[j]==0:
+#             nums[i],nums[j]=nums[j],nums[i]
+#             i+=1
+#             j-=1
+#         elif i==1:
+#             j-=1
+#         elif j==0:
+#             i+=1
+#         else:
+#             pass
 #     return nums
-# #
+
 # check("25a. segregate_zeros_and_ones", segregate_zeros_and_ones([1, 0, 1, 0, 1, 0]), [0, 0, 0, 1, 1, 1])
 # check("25b. segregate_zeros_and_ones", segregate_zeros_and_ones([0, 0, 1]), [0, 0, 1])
 
