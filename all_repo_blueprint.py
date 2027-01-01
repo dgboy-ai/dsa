@@ -681,7 +681,7 @@ def check(label: str, actual, expected) -> None:
 # Return a list of unique elements present in both a and b.
 # Example: [1, 2, 2, 1], [2, 2] -> [2]
 # ------------------------------------------------------------------------------
-def array_intersection(a: list[int], b: list[int]) -> list[int]:
+# def array_intersection(a: list[int], b: list[int]) -> list[int]:
     # seen={}
     # ans=[]
     # for i in a:
@@ -690,14 +690,14 @@ def array_intersection(a: list[int], b: list[int]) -> list[int]:
     #     if j in seen:
     #         ans.append(j)
     # return list(set(ans))
-
-    seen = set(b)
-    ans=[]
-    for i in a:
-        if i in seen:
-            ans.append(i)
-            seen.remove(i)
-    return ans
+#-----------------------------------------------------------
+    # seen = set(b)
+    # ans=[]
+    # for i in a:
+    #     if i in seen:
+    #         ans.append(i)
+    #         seen.remove(i)
+    # return ans
 
 
 

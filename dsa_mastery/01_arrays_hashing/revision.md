@@ -552,3 +552,25 @@ Given an array of strings `strs`, group the anagrams together (e.g., `["eat", "t
 ### 6. Two Sum in Sorted Array (`all_repo_blueprint.py` #26) — `i < j` vs `i <= j`
 - **Mistake:** Used `while i <= j:` in Two Pointers. If `i == j`, the loop could try pairing an element with itself (`nums[i] + nums[i] == target`).
 - **Rule:** When searching for **two distinct indices**, always use `while i < j:` (strictly less than).
+
+### 7. Intersection of Two Arrays (`all_repo_blueprint.py` #34) & Post-Solve Checklist
+
+- **Question:** Return a list of unique elements present in both arrays `a` and `b`.
+- **My 1st Approach (Worked, $O(N + M)$ time):**
+  - Built a frequency `dict` for `a`, appended matches from `b` to `ans`, and returned `set(ans)` (fixed to `list(set(ans))`).
+- **Upgraded Approach (Cleaner Memory & Direct `list` Return):**
+  ```python
+  seen = set(b)
+  ans = []
+  for i in a:
+      if i in seen:
+          ans.append(i)
+          seen.remove(i)   # prevents duplicates without needing set(ans)
+  return ans
+  ```
+- **Time & Space Complexity:** $O(N + M)$ time, $O(M)$ auxiliary space (or $O(\min(N, M))$ if you put the smaller list in `set`).
+- **What to Always Look For After Solving (2-Min Check):**
+  1. **Time Complexity First:** Did I avoid $O(N^2)$? (Here $O(N + M)$ already passes all hidden test cases!)
+  2. **`dict` vs `set`:** Do I actually need *counts* or *indices* (`dict`), or just *"Is it present?"* (`set`)? Use `set` whenever you don't need values.
+  3. **Return Type Match:** Check the function signature—don't return a `set` when `list[int]` is expected.
+  4. **Prevent Duplicates Early:** `seen.remove(x)` guarantees each match is added once, avoiding extra `list(set(ans))` allocation at the end.
