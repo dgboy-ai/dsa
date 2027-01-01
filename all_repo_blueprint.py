@@ -496,7 +496,7 @@ def check(label: str, actual, expected) -> None:
 # Given a binary array of 0s and 1s, place all 0s before all 1s in-place (O(N)).
 # Example: [1, 0, 1, 0, 1, 0] -> [0, 0, 0, 1, 1, 1]
 # ------------------------------------------------------------------------------
-def segregate_zeros_and_ones(nums: list[int]) -> list[int]:
+# def segregate_zeros_and_ones(nums: list[int]) -> list[int]:
     # coun0=0
     # coun1=0
     # for i in nums:
