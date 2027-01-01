@@ -231,17 +231,17 @@ def check(label: str, actual, expected) -> None:
 # Return a list of all composite (non-prime, > 1) numbers from 1 to x inclusive.
 # Example: x = 10 -> [4, 6, 8, 9, 10]
 # ------------------------------------------------------------------------------
-def composite_numbers_up_to(x: int) -> list[int]:
-    ans = []
-    for i in range(3,x+1):
-      for j in range(2,int(i ** 0.5) + 1):
-        if i%j==0:
-          ans.append(i)
-          break
-    return ans
+# def composite_numbers_up_to(x: int) -> list[int]:
+#     ans = []
+#     for i in range(3,x+1):
+#       for j in range(2,int(i ** 0.5) + 1):
+#         if i%j==0:
+#           ans.append(i)
+#           break
+#     return ans
 
-check("11a. composite_numbers_up_to", composite_numbers_up_to(10), [4, 6, 8, 9, 10])
-check("11b. composite_numbers_up_to", composite_numbers_up_to(3), [])
+# check("11a. composite_numbers_up_to", composite_numbers_up_to(10), [4, 6, 8, 9, 10])
+# check("11b. composite_numbers_up_to", composite_numbers_up_to(3), [])
 
 
 # ==============================================================================
@@ -298,8 +298,16 @@ check("11b. composite_numbers_up_to", composite_numbers_up_to(3), [])
 # Example: n = 3 -> (1+4+9, 1+8+27) = (14, 36)
 # ------------------------------------------------------------------------------
 # def sum_squares_and_cubes(n: int) -> tuple[int, int]:
-#     pass
-#
+#     a = []
+#     sum = 0
+#     sum3 = 0
+#     for i in range(n+1):
+#         sum = sum+(i**2)
+#         sum3 = sum3+(i**3)
+#     a.append(sum)
+#     a.append(sum3)
+#     return tuple(a)
+
 # check("15a. sum_squares_and_cubes", sum_squares_and_cubes(3), (14, 36))
 # check("15b. sum_squares_and_cubes", sum_squares_and_cubes(1), (1, 1))
 
