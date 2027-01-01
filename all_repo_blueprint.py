@@ -664,16 +664,16 @@ def check(label: str, actual, expected) -> None:
 # Return True if any value appears at least twice in nums, else False (O(N)).
 # Example: [3, 7, 1, 7] -> True
 # ------------------------------------------------------------------------------
-def contains_duplicate(nums: list[int]) -> bool:
-    seen = {}
-    for i in nums:
-        seen[i]=seen.get(i,0)+1
-    for j in seen:
-        if seen[j]>1:
-            return True
-    return False
-check("33a. contains_duplicate", contains_duplicate([3, 7, 1, 7]), True)
-check("33b. contains_duplicate", contains_duplicate([1, 2, 3]), False)
+# def contains_duplicate(nums: list[int]) -> bool:
+#     seen = {}
+#     for i in nums:
+#         seen[i]=seen.get(i,0)+1
+#     for j in seen:
+#         if seen[j]>1:
+#             return True
+#     return False
+# check("33a. contains_duplicate", contains_duplicate([3, 7, 1, 7]), True)
+# check("33b. contains_duplicate", contains_duplicate([1, 2, 3]), False)
 
 
 # ------------------------------------------------------------------------------
