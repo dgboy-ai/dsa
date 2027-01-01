@@ -568,16 +568,16 @@ def check(label: str, actual, expected) -> None:
 # positive integer (including beyond the last element!).
 # Example: [2, 3, 4, 7, 11], k = 5 -> 9 (missing: 1, 5, 6, 8, 9...)
 # ------------------------------------------------------------------------------
-def kth_missing_positive(arr: list[int], k: int) -> int:
-    nums = set(arr)
-    target = 1
-    for i in range(1,len(arr)+k+1):
-        if i not in nums:
-            if target==k:
-                return i
-            target+=1
-check("27a. kth_missing_positive", kth_missing_positive([2, 3, 4, 7, 11], 5), 9)
-check("27b. kth_missing_positive", kth_missing_positive([1, 2, 3, 4], 2), 6)
+# def kth_missing_positive(arr: list[int], k: int) -> int:
+#     nums = set(arr)
+#     target = 1
+#     for i in range(1,len(arr)+k+1):
+#         if i not in nums:
+#             if target==k:
+#                 return i
+#             target+=1
+# check("27a. kth_missing_positive", kth_missing_positive([2, 3, 4, 7, 11], 5), 9)
+# check("27b. kth_missing_positive", kth_missing_positive([1, 2, 3, 4], 2), 6)
 
 
 # ------------------------------------------------------------------------------
@@ -614,10 +614,13 @@ check("27b. kth_missing_positive", kth_missing_positive([1, 2, 3, 4], 2), 6)
 # Return a dict of {element: count} for all elements in nums.
 # Example: [1, 2, 1, 3, 2, 1] -> {1: 3, 2: 2, 3: 1}
 # ------------------------------------------------------------------------------
-# def frequency_map(nums: list[int]) -> dict[int, int]:
-#     pass
-#
-# check("30. frequency_map", frequency_map([1, 2, 1, 3, 2, 1]), {1: 3, 2: 2, 3: 1})
+def frequency_map(nums: list[int]) -> dict[int, int]:
+    seen = {}
+    for i in nums:
+        seen[i]=seen.get(i,0)+1
+    return seen
+        
+check("30. frequency_map", frequency_map([1, 2, 1, 3, 2, 1]), {1: 3, 2: 2, 3: 1})
 
 
 # ------------------------------------------------------------------------------
