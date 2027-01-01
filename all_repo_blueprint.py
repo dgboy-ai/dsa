@@ -231,17 +231,17 @@ def check(label: str, actual, expected) -> None:
 # Return a list of all composite (non-prime, > 1) numbers from 1 to x inclusive.
 # Example: x = 10 -> [4, 6, 8, 9, 10]
 # ------------------------------------------------------------------------------
-# def composite_numbers_up_to(x: int) -> list[int]:
-#     ans = []
-#     for i in range(3,x+1):
-#       for j in range(2,int(i ** 0.5) + 1):
-#         if i%j==0:
-#           ans.append(i)
-#           break
-#     return ans
+def composite_numbers_up_to(x: int) -> list[int]:
+    ans = []
+    for i in range(3,x+1):
+      for j in range(2,int(i ** 0.5) + 1):
+        if i%j==0:
+          ans.append(i)
+          break
+    return ans
 
-# check("11a. composite_numbers_up_to", composite_numbers_up_to(10), [4, 6, 8, 9, 10])
-# check("11b. composite_numbers_up_to", composite_numbers_up_to(3), [])
+check("11a. composite_numbers_up_to", composite_numbers_up_to(10), [4, 6, 8, 9, 10])
+check("11b. composite_numbers_up_to", composite_numbers_up_to(3), [])
 
 
 # ==============================================================================
