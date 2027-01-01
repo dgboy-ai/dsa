@@ -681,13 +681,30 @@ def check(label: str, actual, expected) -> None:
 # Return a list of unique elements present in both a and b.
 # Example: [1, 2, 2, 1], [2, 2] -> [2]
 # ------------------------------------------------------------------------------
-# def array_intersection(a: list[int], b: list[int]) -> list[int]:
-#     pass
-#
-# r34a = array_intersection([1, 2, 2, 1], [2, 2])
-# r34b = array_intersection([4, 9, 5], [9, 4, 9, 8, 4])
-# check("34a. array_intersection", sorted(r34a) if r34a is not None else None, [2])
-# check("34b. array_intersection", sorted(r34b) if r34b is not None else None, [4, 9])
+def array_intersection(a: list[int], b: list[int]) -> list[int]:
+    # seen={}
+    # ans=[]
+    # for i in a:
+    #     seen[i]=seen.get(i,0)+1
+    # for j in b:
+    #     if j in seen:
+    #         ans.append(j)
+    # return list(set(ans))
+
+    seen = set(b)
+    ans=[]
+    for i in a:
+        if i in seen:
+            ans.append(i)
+            seen.remove(i)
+    return ans
+
+
+
+r34a = array_intersection([1, 2, 2, 1], [2, 2])
+r34b = array_intersection([4, 9, 5], [9, 4, 9, 8, 4])
+check("34a. array_intersection", sorted(r34a) if r34a is not None else None, [2])
+check("34b. array_intersection", sorted(r34b) if r34b is not None else None, [4, 9])
 
 
 # ------------------------------------------------------------------------------
