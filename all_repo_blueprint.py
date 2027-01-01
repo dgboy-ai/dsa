@@ -733,8 +733,15 @@ def check(label: str, actual, expected) -> None:
 # Example: [3, 1, 2, 2, 1, 2, 3, 3], k = 4 -> [2, 3] (count > 2)
 # ------------------------------------------------------------------------------
 # def elements_more_than_n_by_k(arr: list[int], k: int) -> list[int]:
-#     pass
-#
+#     seen = {}
+#     ans=[]
+#     for i in arr:
+#         seen[i]=seen.get(i,0)+1
+#     for j in seen:
+#         if seen[j]>(len(arr)//k):
+#             ans.append(j)
+#     return ans
+
 # r36 = elements_more_than_n_by_k([3, 1, 2, 2, 1, 2, 3, 3], 4)
 # check("36. elements_more_than_n_by_k", sorted(r36) if r36 is not None else None, [2, 3])
 
