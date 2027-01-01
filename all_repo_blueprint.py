@@ -511,19 +511,12 @@ def check(label: str, actual, expected) -> None:
     #   k+=1
     # return nums
 #------------------------------------------------------------------------
-#     j = len(nums)-1
-#     for i in range((len(nums)//2)):
-#         if nums[i]== 1 and nums[j]==0:
-#             nums[i],nums[j]=nums[j],nums[i]
-#             i+=1
-#             j-=1
-#         elif i==1:
-#             j-=1
-#         elif j==0:
-#             i+=1
-#         else:
-#             pass
-#     return nums
+    # start = len(nums)-1
+    # for i in range(len(nums)-1,-1,-1):
+    #     if nums[i]!=0:
+    #         nums[start],nums[i]=nums[i],nums[start]
+    #         start=start-1
+    # return nums
 
 # check("25a. segregate_zeros_and_ones", segregate_zeros_and_ones([1, 0, 1, 0, 1, 0]), [0, 0, 0, 1, 1, 1])
 # check("25b. segregate_zeros_and_ones", segregate_zeros_and_ones([0, 0, 1]), [0, 0, 1])
