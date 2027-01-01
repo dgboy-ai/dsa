@@ -533,3 +533,22 @@ Given an array of strings `strs`, group the anagrams together (e.g., `["eat", "t
   1. **Use Sentinels:** Never initialize max/min with `0` or `nums[0], nums[1]`. Use `float('-inf')` for max and `float('inf')` for min.
   2. **Patch Smell:** If you're writing `if/else` patches *before* a loop to fix edge cases, stop—fix your starting state so the main loop handles it naturally.
   3. **Explicit Bounds Check:** Never write `if nums[i]:` to check existence; always write `if i < len(nums):`.
+
+### 5. K-th Missing Positive Number (`all_repo_blueprint.py` #27) & Upper-Bound Math
+
+- **Question:** Given a sorted array of positive integers `arr` and `k`, return the `k`-th missing positive integer (including beyond the last element).
+- **My Mistake:**
+  - Hardcoded `range(1, 10)` because "infinity" isn't in `range()`. That passes small examples (`<= 9`) but fails whenever the answer is `>= 10` (e.g., `arr = [1..9], k = 2` returns `None` instead of `11`).
+- **Why `len(arr) + k + 1` Works (Mathematical Upper Bound):**
+  - Every positive integer `1, 2, 3, ...` is either **present in `arr`** or **missing**.
+  - There are `len(arr)` present numbers in `arr`, and we only need `k` missing numbers.
+  - Even in the worst case (all `len(arr)` numbers appear first, e.g., `[1, 2, 3, 4]`, `k = 2`), the `k`-th missing number is `len(arr) + k` (`4 + 2 = 6`). It can **never** be larger than `len(arr) + k`!
+  - Since Python's `range(1, stop)` excludes `stop`, `range(1, len(arr) + k + 1)` is guaranteed to work for **any** input (or use `while True:`).
+- **Optimization Progression (Make It Work First -> Optimize Later):**
+  1. **First Working Solution ($O(N + k)$ time, $O(N)$ space):** `set(arr)` + `range(1, len(arr) + k + 1)`.
+  2. **Space-Optimized ($O(N)$ time, $O(1)$ space):** Scan `arr`; whenever `x <= k`, do `k += 1`, else `break`.
+  3. **Optimal ($O(\log N)$ time, $O(1)$ space):** Binary search using `missing = arr[mid] - (mid + 1)`.
+
+### 6. Two Sum in Sorted Array (`all_repo_blueprint.py` #26) — `i < j` vs `i <= j`
+- **Mistake:** Used `while i <= j:` in Two Pointers. If `i == j`, the loop could try pairing an element with itself (`nums[i] + nums[i] == target`).
+- **Rule:** When searching for **two distinct indices**, always use `while i < j:` (strictly less than).
