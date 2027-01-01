@@ -646,11 +646,17 @@ def check(label: str, actual, expected) -> None:
 # Return the first character with frequency 1, or "$" if none exists.
 # Example: "geeksforgeeks" -> "f"
 # ------------------------------------------------------------------------------
-# def first_non_repeating_char(s: str) -> str:
-#     pass
-#
-# check("32a. first_non_repeating_char", first_non_repeating_char("geeksforgeeks"), "f")
-# check("32b. first_non_repeating_char", first_non_repeating_char("aabb"), "$")
+def first_non_repeating_char(s: str) -> str:
+    seen={}
+    for i in range(len(s)):
+        seen[s[i]]=seen.get(s[i],0)+1
+    for j in seen:
+        if seen[j]==1:
+            return j
+    return '$'
+
+check("32a. first_non_repeating_char", first_non_repeating_char("geeksforgeeks"), "f")
+check("32b. first_non_repeating_char", first_non_repeating_char("aabb"), "$")
 
 
 # ------------------------------------------------------------------------------
