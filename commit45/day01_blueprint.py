@@ -44,19 +44,19 @@ def check(label: str, actual, expected) -> None:
 #     - Step 1: Solve in O(N) time, O(N) space using a Hash Map.
 #     - Follow-up (Optimal): Solve in O(N) time, O(1) space (Boyer-Moore Voting).
 # ------------------------------------------------------------------------------
-class Solution1:
-    def majorityElement(self, nums: list[int]) -> int:
-        seen = {}
-        for i in nums:
-          seen[i]=seen.get(i,0)+1
-        for j in seen:
-          if seen[j]>(len(nums)//2):
-            return j
-#
-s1 = Solution1()
-check("1a. majorityElement", s1.majorityElement([3, 2, 3]), 3)
-check("1b. majorityElement", s1.majorityElement([2, 2, 1, 1, 1, 2, 2]), 2)
-check("1c. majorityElement", s1.majorityElement([1]), 1)
+# class Solution1:
+#     def majorityElement(self, nums: list[int]) -> int:
+#         seen = {}
+#         for i in nums:
+#           seen[i]=seen.get(i,0)+1
+#         for j in seen:
+#           if seen[j]>(len(nums)//2):
+#             return j
+# #
+# s1 = Solution1()
+# check("1a. majorityElement", s1.majorityElement([3, 2, 3]), 3)
+# check("1b. majorityElement", s1.majorityElement([2, 2, 1, 1, 1, 2, 2]), 2)
+# check("1c. majorityElement", s1.majorityElement([1]), 1)
 
 
 # ==============================================================================
@@ -76,24 +76,24 @@ check("1c. majorityElement", s1.majorityElement([1]), 1)
 #     - 1 <= len(nums) <= 10^5
 #     - Aim for O(N) time, O(1) space using Kadane's Algorithm.
 # ------------------------------------------------------------------------------
-class Solution2:
-    def maxSubArray(self, nums: list[int]) -> int:
-        prefix = 0
-        maxi = float('-inf')
-        for i in nums:
-          prefix=prefix+i
-          if maxi>prefix:
-            pass
-          else:
-            maxi = prefix
-          if prefix < 0:
-            prefix=0
-        return maxi
+# class Solution2:
+#     def maxSubArray(self, nums: list[int]) -> int:
+#         prefix = 0
+#         maxi = float('-inf')
+#         for i in nums:
+#           prefix=prefix+i
+#           if maxi>prefix:
+#             pass
+#           else:
+#             maxi = prefix
+#           if prefix < 0:
+#             prefix=0
+#         return maxi
 
-s2 = Solution2()
-check("2a. maxSubArray", s2.maxSubArray([-2, 1, -3, 4, -1, 2, 1, -5, 4]), 6)
-check("2b. maxSubArray", s2.maxSubArray([1]), 1)
-check("2c. maxSubArray", s2.maxSubArray([-5, -2, -8]), -2)
+# s2 = Solution2()
+# check("2a. maxSubArray", s2.maxSubArray([-2, 1, -3, 4, -1, 2, 1, -5, 4]), 6)
+# check("2b. maxSubArray", s2.maxSubArray([1]), 1)
+# check("2c. maxSubArray", s2.maxSubArray([-5, -2, -8]), -2)
 
 
 # ==============================================================================
