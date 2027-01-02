@@ -504,7 +504,7 @@ def check(label: str, actual, expected) -> None:
     #     coun0+=1
     #   else:
     #     coun1+=1
-    # k=1
+    # k=1q
     # for i in range(coun0):
     #   if nums[i]==1:
     #     nums[i],nums[len(nums)-k]=nums[len(nums)-k],nums[i]

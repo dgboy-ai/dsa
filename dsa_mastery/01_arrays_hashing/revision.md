@@ -574,3 +574,14 @@ Given an array of strings `strs`, group the anagrams together (e.g., `["eat", "t
   2. **`dict` vs `set`:** Do I actually need *counts* or *indices* (`dict`), or just *"Is it present?"* (`set`)? Use `set` whenever you don't need values.
   3. **Return Type Match:** Check the function signature—don't return a `set` when `list[int]` is expected.
   4. **Prevent Duplicates Early:** `seen.remove(x)` guarantees each match is added once, avoiding extra `list(set(ans))` allocation at the end.
+
+### 8. Suffix Sum & Kadane's Algorithm (`commit45/day01_blueprint.py`)
+
+- **Suffix Sum Mistakes:**
+  1. `range(-1, -1, -1)` runs **0 times** (stop is exclusive). Use `range(len(nums) - 1, -1, -1)` or pre-allocate `suffix = [0] * n` and fill from right to left.
+  2. `print(suffix.reverse())` prints `None` because `.reverse()` mutates in-place and returns `None` (same as `.append()`).
+- **Kadane's Algorithm (`maxSubArray`) Mistakes:**
+  1. Initialized `maxi = 0` instead of `float('-inf')`, which fails on all-negative arrays like `[-5, -2, -8]`.
+  2. Must update `maxi = max(maxi, prefix)` **before** resetting `if prefix < 0: prefix = 0` so negative maximums are recorded first.
+  3. Forgot `return maxi` at the end of the function.
+- **Time & Space Complexity:** $O(N)$ time, $O(1)$ space.
